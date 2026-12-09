@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-235552-9571-GrinbergMaoIdentityProductBracelets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite group and let $n\\ge 1$ be an integer. Write\n$$X_n(G)=\\{(a_1,\\ldots,a_n)\\in G^n:a_1a_2\\cdots a_n=1\\}.$$\nLet the dihedral group $D_n$ of order $2n$ act on $X_n(G)$, with rotation $(a_1,\\ldots,a_n)\\mapsto(a_n,a_1,\\ldots,a_{n-1})$ and reflection $(a_1,\\ldots,a_n)\\mapsto(a_n^{-1},\\ldots,a_1^{-1})$. Let $B_n(G)=|X_n(G)/D_n|$ be its orbit count, $q=|G|$, and $t_d=|\\{a\\in G:a^d=1\\}|$. Determine the orbit count by proving\n$$2nB_n(G)=\\sum_{d\\mid n}\\varphi(d)t_dq^{n/d-1}+R_n,$$\nwhere $\\varphi$ is Euler's totient function and\n$$R_n=\\begin{cases}nq^m,&n=2m+1,\\quad m\\ge 0,\\\\m(q^m+t_2q^{m-1}),&n=2m,\\quad m\\ge 1.\\end{cases}$$\nThus division of the right-hand side by $2n$ gives the number of orbits.",
+          "title": "Counting identity-product bracelets over finite groups (Grinberg–Mao, §11)",
+          "value": "The cyclic count in Theorem 3.1 supplies the rotation contribution. The dihedral version also counts reflection symmetries with inversion in possibly noncommutative groups, giving a closed divisor-sum formula with a parity-dependent correction."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有限群，$n\\ge 1$ 为整数。记\n$$X_n(G)=\\{(a_1,\\ldots,a_n)\\in G^n:a_1a_2\\cdots a_n=1\\}.$$\n令阶为 $2n$ 的二面体群 $D_n$ 作用于 $X_n(G)$，其中旋转为 $(a_1,\\ldots,a_n)\\mapsto(a_n,a_1,\\ldots,a_{n-1})$，反射为 $(a_1,\\ldots,a_n)\\mapsto(a_n^{-1},\\ldots,a_1^{-1})$。记轨道数为 $B_n(G)=|X_n(G)/D_n|$，令 $q=|G|$，$t_d=|\\{a\\in G:a^d=1\\}|$。求轨道数，即证明\n$$2nB_n(G)=\\sum_{d\\mid n}\\varphi(d)t_dq^{n/d-1}+R_n,$$\n其中 $\\varphi$ 是欧拉函数，并且\n$$R_n=\\begin{cases}nq^m,&n=2m+1,\\quad m\\ge 0,\\\\m(q^m+t_2q^{m-1}),&n=2m,\\quad m\\ge 1.\\end{cases}$$\n等式右端除以 $2n$ 即为轨道数。",
+          "title": "有限群中单位元乘积手镯的计数（Grinberg–Mao，第 11 节）",
+          "value": "定理 3.1 的循环群计数给出旋转贡献。二面体版本还计入任意有限群中带逐项取逆的反射对称性，得到带奇偶性修正项的因子求和公式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Darij Grinberg",
+          "Peter Mao"
+        ],
+        "locator": "§11, first paragraph, printed p. 32: “Here, again, we can ask for the number of orbits”; §2, Definitions 2.1–2.4, printed pp. 3–4.",
+        "path": "README.md",
+        "prior_credit": "Grinberg and Mao ask for the dihedral orbit count in §11 of arXiv:2405.08937v4. Theorem 3.1 gives the cyclic count. The corresponding question is also located in v1 §9 by the TrureTuring archive. The fixed TrureTuring declaration D5.S3.Combinatorics.GroupWords.IdentityProductBracelets.card_orbits proves the complete dihedral count for every finite group and every positive length, with the reflection contribution determined by parity.",
+        "revision": "d8c35679c1eb95fd1b91f27251a74e5e35f6c575",
+        "sha256": "b7b2810a8ef7f9c037011e7d3717350eb02d9aa1c2494ade01347a4ebe21bd1e"
+      },
+      "state": "preparing",
+      "target_digest": "aaff31a3551f560d1d26350228dbe352f3514ba5f6d89b8084df58500917e06e"
+    }
+  }
 }
