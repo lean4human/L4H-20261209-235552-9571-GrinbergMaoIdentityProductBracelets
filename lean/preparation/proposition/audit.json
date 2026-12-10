@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lengths one and two are both included. Length zero is excluded from the counting question even though the paper defines the word carrier at zero.",
+      "clause": "domain",
+      "conclusion": "The same numerical orbit equality is asserted uniformly for each finite group and each positive length.",
+      "definitions": "The Group and Finite typeclasses supply the usual group laws and finiteness. For a natural number, NeZero n is equivalent to n ≥ 1.",
+      "dependencies": "Paper §2 fixes a finite group, Definition 2.3 uses positive length, and §11 extends that action by reflection. Lean uses Group, Finite, and NeZero.",
+      "hypotheses": "The group may be noncommutative. The ordered product uses the given multiplication and the statement makes no coprimality, commutativity, or lower-bound assumption beyond positive length.",
+      "nonvacuity": "The trivial group at any positive length and the cyclic group of order two at length one both instantiate the hypotheses.",
+      "quantifiers": "The universal binders range over every type carrying a finite group instance and every positive integer length, represented in Lean by a natural number.",
+      "scope_and_credit": "Darij Grinberg and Peter Mao pose the problem for the action on identity-product tuples in §11. The Lean quantifiers preserve their general domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1, the sole entry must be the group identity. For n = 2, each pair has the form (a, a⁻¹).",
+      "clause": "ordered-identity-product",
+      "conclusion": "BraceletTargetWord G n represents precisely X_n(G), the paper’s set of identity-product tuples.",
+      "definitions": "A length-n list represents a tuple in its given order. The subtype requires l.length = n and l.prod = 1, with List.prod multiplying in order.",
+      "dependencies": "The carrier follows paper Definition 2.1 and uses Lean’s list length and ordered list product with the group identity.",
+      "hypotheses": "The tuple entries belong to the same group G and have prescribed length n. Multiplication is allowed to be noncommutative.",
+      "nonvacuity": "The list consisting of n copies of the identity has length n and product one in every allowed group.",
+      "quantifiers": "For each allowed group and length the carrier includes every ordered tuple satisfying the product condition.",
+      "scope_and_credit": "The underlying tuple definition is Grinberg and Mao’s Definition 2.1. The portal uses X_n(G) as its name for the same set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 the shift is the identity. For n = 2 the generator swaps the two positions.",
+      "clause": "right-rotation",
+      "conclusion": "The Lean rotation branch generates the same cyclic action as Definition 2.3 and preserves the identity-product condition.",
+      "definitions": "List.rotate k shifts left by k. The Mathlib element r(-1) shifts left by n−1 positions for n greater than one, which is the paper’s one-step right shift.",
+      "dependencies": "Paper Definition 2.3 supplies the right shift. Target lines 38–46 preserve ordered product one under List.rotate and lines 83–87 implement the dihedral action.",
+      "hypotheses": "The ordered product is one. For the decomposition of a word into first and last blocks, a product AB = 1 implies BA = 1 in any group.",
+      "nonvacuity": "The rotation fixes the all-identity word and acts by the stated shift on every other identity-product tuple.",
+      "quantifiers": "The right shift is defined for every word in X_n(G) at every positive length. Its powers act on the same carrier.",
+      "scope_and_credit": "The right-shift convention comes from the paper. The fixed TrureTuring action indexes the rotations by their left-shift amount.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the reflection fixes the sole word. At n = 2 the action may have a kernel and the quotient still uses the full two rotation and two reflection elements.",
+      "clause": "reverse-inverse-reflection",
+      "conclusion": "The reflection is the exact map in §11. The Lean action makes it an involution and conjugates rotations to their inverses.",
+      "definitions": "braceletRevInv maps inversion over the list and reverses it. The element sr(0) applies this reflection with no additional rotation.",
+      "dependencies": "Paper §11 gives the reverse-and-invert map. Target lines 23–36, 48–56, and 66–109 establish the map and action laws.",
+      "hypotheses": "The product of the reversed inverses is the inverse of the original ordered product, hence still one under the carrier condition.",
+      "nonvacuity": "The group identity is its own inverse, so the all-identity word lies in the fixed set of this reflection for every positive length.",
+      "quantifiers": "The displayed reflection applies to every tuple in X_n(G), and its compositions with rotations cover the dihedral reflection family.",
+      "scope_and_credit": "Grinberg and Mao specify this reflection in §11. The fixed TrureTuring declaration uses the same reverse-inverse action.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 the orbit count is one and the factor is two. The abstract action and orbit quotient also apply to n = 2 without a faithfulness requirement.",
+      "clause": "orbit-count-and-exact-division",
+      "conclusion": "The target places (2*n) times the orbit count on the left of the equality. This establishes exact division of the evaluated right-hand side by 2n.",
+      "definitions": "Quotient of MulAction.orbitRel identifies precisely tuples in the same DihedralGroup n orbit. Nat.card gives the finite orbit count B_n(G).",
+      "dependencies": "The paper’s §11 asks for the dihedral orbit count. Lean uses Mathlib MulAction.orbitRel and Nat.card. The cited result uses Burnside’s orbit-counting lemma.",
+      "hypotheses": "The word set is a subset of a finite set of length-n tuples. With n positive, the dihedral group has 2n elements, hence the factor 2n is positive.",
+      "nonvacuity": "The all-identity word provides an orbit, so the quotient is both finite and inhabited throughout the quantified domain.",
+      "quantifiers": "The orbit quotient and its cardinality are taken for each finite group G and each positive length n.",
+      "scope_and_credit": "The orbit-count question is due to Grinberg and Mao. The explicit evaluated numerator and exact equality are credited to the fixed TrureTuring theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d = 1 only the identity is counted. At d = 2 the identity and all elements of order two are counted.",
+      "clause": "group-and-torsion-cardinalities",
+      "conclusion": "The numerical inputs in the two branches and the divisor sum count exactly the elements specified in the frozen manuscript.",
+      "definitions": "q is Nat.card G, and t_d is Nat.card of the subtype of elements g with g ^ d = 1. The paper writes this count as [G ÷ d].",
+      "dependencies": "Paper Definition 2.2 defines the torsion cardinal. Target line 111 gives its subtype and lines 114–127 use the corresponding Nat.card expressions.",
+      "hypotheses": "Finiteness of G supplies finite cardinalities. The exponent d is a positive natural number in the displayed sum.",
+      "nonvacuity": "The identity satisfies the power equation at every exponent, so q and each relevant torsion cardinal are at least one.",
+      "quantifiers": "The size q is attached to each finite G. The torsion count is taken at each positive divisor of n and at exponent two in the even reflection term.",
+      "scope_and_credit": "The torsion statistic comes from Grinberg and Mao. The portal’s q and t_d abbreviations translate that statistic into the displayed dihedral count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d = n the exponent is zero. At d = 1 the torsion cardinal and totient are both one. At n = 1 these are the same summand.",
+      "clause": "totient-divisor-sum",
+      "conclusion": "Reindexing the cyclic sum from j to d = n/j gives exactly the rotation numerator on the right of the target. The reflection contribution is added to that sum.",
+      "definitions": "The summand is Nat.totient d times the torsion cardinal at d times q to the power n/d−1. In Theorem 3.1 the paper uses the complementary divisor as its index.",
+      "dependencies": "Paper Definition 2.4 specifies Euler’s totient. Theorem 3.1, with the change of index j ↦ n/j and multiplication by n, supplies the rotation numerator.",
+      "hypotheses": "Because n is positive and d is a positive divisor, n/d is at least one and natural subtraction in n/d−1 equals the ordinary nonnegative exponent.",
+      "nonvacuity": "Every positive n has divisor one, and the corresponding term q^(n−1) is positive in any group.",
+      "quantifiers": "The sum includes every positive divisor d of n exactly once. At each such index its factor depends on the chosen finite group and length.",
+      "scope_and_credit": "Grinberg and Mao prove the cyclic formula in Theorem 3.1. The fixed upstream theorem combines its rotation contribution with the dihedral reflection term.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the odd branch gives one. At n = 2 the even branch gives q+t_2 and the target yields orbit count (q+t_2)/2.",
+      "clause": "reflection-parity",
+      "conclusion": "The reflection numerator equals n*q^m for odd length and m*(q^m + t_2*q^(m−1)) for even length, exactly as in the frozen display.",
+      "definitions": "braceletReflectionContribution tests n modulo two. In the even case n/2 equals m, and in the odd case (n−1)/2 equals m.",
+      "dependencies": "The frozen branch matches lines 607–612 of the fixed upstream Lean file. Its sum_reflect lemma identifies the branch value with the sum of reflection fixed-point counts.",
+      "hypotheses": "Positive length forces m ≥ 1 in the even branch, so both m and m−1 are legitimate natural exponents in their respective terms.",
+      "nonvacuity": "The positive lengths one and two instantiate the odd and even cases, respectively, and the identity word is fixed by every reflection.",
+      "quantifiers": "Every allowed length has exactly one parity. The odd branch uses n = 2m+1 with m ≥ 0, and the even branch uses n = 2m with m ≥ 1.",
+      "scope_and_credit": "The reflection action is in the authors’ §11. The parity-dependent evaluation and full equality are credited to TrureTuring’s fixed card_orbits declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2c97904f2aee02b25889576627facef35421bab53b05971d495230810c7bf84e",
+  "repository": "lean4human/L4H-20261209-235552-9571-GrinbergMaoIdentityProductBracelets",
+  "reviewer_operation": "site-review-AWEE_JUw2hPFjDq7vy-HVXibwxsxAzLIkYNPW8xMHfo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript’s complete obligation is an exact orbit count for the dihedral action in §11. The clauses cover the finite-group and length quantifiers, the ordered product and both generators, the quotient and its positive multiplier, both cardinality definitions, the entire divisor sum, and both reflection branches. Paper Definitions 2.1–2.4 justify the carrier and statistics. Theorem 3.1 supplies the cyclic part after complementary-divisor reindexing. The fixed TrureTuring declaration proves the full equality. The separate questions suggested elsewhere in the paper have their own mathematical objects and coordinates.",
+  "source_digest": "b7b2810a8ef7f9c037011e7d3717350eb02d9aa1c2494ade01347a4ebe21bd1e",
+  "target_id": "proposition"
+}
