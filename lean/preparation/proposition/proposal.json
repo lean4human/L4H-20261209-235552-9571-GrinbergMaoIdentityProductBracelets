@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite group and let $n\\ge 1$ be an integer. Write",
+      "id": "domain",
+      "lean_fragment": "  ∀ (G : Type u) [Group G] [Finite G] (n : ℕ) [NeZero n],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$X_n(G)=\\{(a_1,\\ldots,a_n)\\in G^n:a_1a_2\\cdots a_n=1\\}.$$",
+      "id": "ordered-identity-product",
+      "lean_fragment": "abbrev BraceletTargetWord (G : Type u) [Group G] (n : ℕ) :=\n  { l : List G // l.length = n ∧ l.prod = 1 }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$(a_1,\\ldots,a_n)\\mapsto(a_n,a_1,\\ldots,a_{n-1})$",
+      "id": "right-rotation",
+      "lean_fragment": "    | .r k => braceletRotate k.val w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$(a_1,\\ldots,a_n)\\mapsto(a_n^{-1},\\ldots,a_1^{-1})$",
+      "id": "reverse-inverse-reflection",
+      "lean_fragment": "  smul g w := match g with\n    | .r k => braceletRotate k.val w\n    | .sr k => braceletRotate (-k).val (braceletReflect w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $B_n(G)=|X_n(G)/D_n|$ be its orbit count,",
+      "id": "orbit-count-and-exact-division",
+      "lean_fragment": "    (2 * n) * Nat.card\n      (Quotient (MulAction.orbitRel (DihedralGroup n) (BraceletTargetWord G n))) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$q=|G|$, and $t_d=|\\{a\\in G:a^d=1\\}|$.",
+      "id": "group-and-torsion-cardinalities",
+      "lean_fragment": "abbrev BraceletTargetTorsion (G : Type u) [Group G] (e : ℕ) := { g : G // g ^ e = 1 }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$2nB_n(G)=\\sum_{d\\mid n}\\varphi(d)t_dq^{n/d-1}+R_n,$$\nwhere $\\varphi$ is Euler's totient function and",
+      "id": "totient-divisor-sum",
+      "lean_fragment": "      (∑ d ∈ n.divisors, d.totient *\n        (Nat.card (BraceletTargetTorsion G d) * Nat.card G ^ (n / d - 1))) +\n        braceletReflectionContribution G n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$R_n=\\begin{cases}nq^m,&n=2m+1,\\quad m\\ge 0,\\\\m(q^m+t_2q^{m-1}),&n=2m,\\quad m\\ge 1.\\end{cases}$$",
+      "id": "reflection-parity",
+      "lean_fragment": "noncomputable def braceletReflectionContribution (G : Type u) [Group G] (n : ℕ) : ℕ :=\n  if n % 2 = 0 then\n    (n / 2) * (Nat.card G ^ (n / 2) + Nat.card (BraceletTargetTorsion G 2) * Nat.card G ^ (n / 2 - 1))\n  else\n    n * Nat.card G ^ ((n - 1) / 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d8c35679c1eb95fd1b91f27251a74e5e35f6c575",
+  "reading": {
+    "en": {
+      "contribution": "The target gives the exact dihedral orbit count for every finite group and positive length through a totient divisor sum and a parity-dependent reflection contribution.",
+      "credit": "Darij Grinberg and Peter Mao pose the question in §11 and establish the cyclic count in Theorem 3.1. The fixed TrureTuring declaration IdentityProductBracelets.card_orbits establishes the complete dihedral formula.",
+      "motivation": "The authors count rotation classes of ordered identity-product tuples and ask how many classes remain when reverse-and-invert reflections are included.",
+      "statement": "Let $G$ be a finite group and let $n\\ge 1$ be an integer. Write\n$$X_n(G)=\\{(a_1,\\ldots,a_n)\\in G^n:a_1a_2\\cdots a_n=1\\}.$$\nLet the dihedral group $D_n$ of order $2n$ act on $X_n(G)$, with rotation $(a_1,\\ldots,a_n)\\mapsto(a_n,a_1,\\ldots,a_{n-1})$ and reflection $(a_1,\\ldots,a_n)\\mapsto(a_n^{-1},\\ldots,a_1^{-1})$. Let $B_n(G)=|X_n(G)/D_n|$ be its orbit count, $q=|G|$, and $t_d=|\\{a\\in G:a^d=1\\}|$. Determine the orbit count by proving\n$$2nB_n(G)=\\sum_{d\\mid n}\\varphi(d)t_dq^{n/d-1}+R_n,$$\nwhere $\\varphi$ is Euler's totient function and\n$$R_n=\\begin{cases}nq^m,&n=2m+1,\\quad m\\ge 0,\\\\m(q^m+t_2q^{m-1}),&n=2m,\\quad m\\ge 1.\\end{cases}$$\nThus division of the right-hand side by $2n$ gives the number of orbits.",
+      "title": "Counting identity-product bracelets over finite groups (Grinberg–Mao, §11)"
+    },
+    "zh": {
+      "contribution": "目标给出任意有限群和任意正长度的二面体轨道数，等式右端由欧拉函数加权的因子和及按长度奇偶取值的反射贡献组成。",
+      "credit": "Darij Grinberg 和 Peter Mao 在第 11 节提出二面体计数问题，并在定理 3.1 证明循环轨道计数公式。TrureTuring 的固定声明 IdentityProductBracelets.card_orbits 给出完整二面体公式。",
+      "motivation": "原论文计算了有序乘积为单位元的元组在循环旋转下的轨道数，并进一步询问加入逆序且逐项取逆的反射后得到多少轨道。",
+      "statement": "设 $G$ 为有限群，$n\\ge 1$ 为整数。记\n$$X_n(G)=\\{(a_1,\\ldots,a_n)\\in G^n:a_1a_2\\cdots a_n=1\\}.$$\n令阶为 $2n$ 的二面体群 $D_n$ 作用于 $X_n(G)$，其中旋转为 $(a_1,\\ldots,a_n)\\mapsto(a_n,a_1,\\ldots,a_{n-1})$，反射为 $(a_1,\\ldots,a_n)\\mapsto(a_n^{-1},\\ldots,a_1^{-1})$。记轨道数为 $B_n(G)=|X_n(G)/D_n|$，令 $q=|G|$，$t_d=|\\{a\\in G:a^d=1\\}|$。求轨道数，即证明\n$$2nB_n(G)=\\sum_{d\\mid n}\\varphi(d)t_dq^{n/d-1}+R_n,$$\n其中 $\\varphi$ 是欧拉函数，并且\n$$R_n=\\begin{cases}nq^m,&n=2m+1,\\quad m\\ge 0,\\\\m(q^m+t_2q^{m-1}),&n=2m,\\quad m\\ge 1.\\end{cases}$$\n等式右端除以 $2n$ 即为轨道数。",
+      "title": "有限群中单位元乘积手镯的计数（Grinberg–Mao，第 11 节）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-235552-9571-GrinbergMaoIdentityProductBracelets",
+  "review_scope": {
+    "boundary_cases": "The hypotheses include lengths one and two and the trivial group. For odd n = 1 the half-length is zero. In the even branch the half-length is at least one. An action kernel at a small length is compatible with the orbit relation.",
+    "correspondence": {
+      "conclusion": "The target states that 2n times the number of dihedral orbits equals the totient divisor sum plus the evaluated reflection numerator. Positive 2n gives the requested number by exact division.",
+      "correspondence": "The two translations and frozen manuscript specify the same carrier, generators, quotients, cardinalities, and equality. The rotation index changes from the paper’s right shift to Lean r(-1), and the cyclic summation uses complementary divisors.",
+      "definitions": "Lean uses lists of length n with ordered product one, the action generated by the paper’s right shift and reverse-inverse reflection, the quotient by the orbit relation, and the subtype of group elements whose given power is one.",
+      "hypotheses": "The universally quantified group may be noncommutative. It is finite, and the length is any positive integer, expressed in Lean as n : ℕ with NeZero n.",
+      "reviewer": "site-review-AWEE_JUw2hPFjDq7vy-HVXibwxsxAzLIkYNPW8xMHfo",
+      "scope": "The manuscript formulates an explicit answer to the original dihedral count. The abelian permutation-action direction, matrix trace-product question, K-product bijection, and coprime direct-bijection exercise are distinct.",
+      "source_statement": "ArXiv:2405.08937v4 §11, printed page 32, asks for orbits of the dihedral extension of the cyclic action on identity-product tuples. Definitions 2.1–2.4 and Theorem 3.1 specify the carrier, torsion count, rotation, totient, and cyclic count."
+    },
+    "dependencies": "The target imports Mathlib for list products, group actions, the dihedral group, quotient orbits, and finite arithmetic. The answer is cited from TrureTuring b253d330cf4d798996da941c53ba792e34f46e40, IdentityProductBracelets.card_orbits.",
+    "domains": "Each Type u has the given Group structure and Finite instance. Length, divisors, parity parameters, and cardinalities are natural numbers, with the relevant divisors positive.",
+    "nonvacuity": "The trivial group and every fixed finite group give instances at every positive length. The all-identity word belongs to the carrier and gives at least one orbit.",
+    "preparer": "site-publication-d8c35679c1eb95fd1b91f27251a74e5e35f6c575",
+    "reviewer": "site-review-AWEE_JUw2hPFjDq7vy-HVXibwxsxAzLIkYNPW8xMHfo",
+    "source_sha256": "b7b2810a8ef7f9c037011e7d3717350eb02d9aa1c2494ade01347a4ebe21bd1e",
+    "target_digest": "aaff31a3551f560d1d26350228dbe352f3514ba5f6d89b8084df58500917e06e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Darij Grinberg",
+      "Peter Mao"
+    ],
+    "locator": "§11, first paragraph, printed p. 32: “Here, again, we can ask for the number of orbits”; §2, Definitions 2.1–2.4, printed pp. 3–4.",
+    "path": "README.md",
+    "prior_credit": "Grinberg and Mao ask for the dihedral orbit count in §11 of arXiv:2405.08937v4. Theorem 3.1 gives the cyclic count. The corresponding question is also located in v1 §9 by the TrureTuring archive. The fixed TrureTuring declaration D5.S3.Combinatorics.GroupWords.IdentityProductBracelets.card_orbits proves the complete dihedral count for every finite group and every positive length, with the reflection contribution determined by parity.",
+    "revision": "d8c35679c1eb95fd1b91f27251a74e5e35f6c575",
+    "sha256": "b7b2810a8ef7f9c037011e7d3717350eb02d9aa1c2494ade01347a4ebe21bd1e"
+  },
+  "source_digest": "b7b2810a8ef7f9c037011e7d3717350eb02d9aa1c2494ade01347a4ebe21bd1e",
+  "sources": {
+    "README.md": {
+      "sha256": "b7b2810a8ef7f9c037011e7d3717350eb02d9aa1c2494ade01347a4ebe21bd1e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.GroupTheory.SpecificGroups.Cyclic\nimport Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.GroupTheory.GroupAction.FixedPoints\nimport Mathlib.Algebra.BigOperators.Group.List.Basic\nimport Mathlib.Data.List.Rotate\nimport Mathlib.Dynamics.PeriodicPts.Defs\nimport Mathlib.GroupTheory.GroupAction.Quotient\nimport Mathlib.GroupTheory.SpecificGroups.Dihedral\n\nopen Function\nopen scoped BigOperators\n\nuniverse u\n\nvariable {G : Type u} [Group G]\n\n/- The word carrier and dihedral action below follow the fixed TrureTuring\n   definitions used in IdentityProductBracelets.card_orbits. -/\n/-- Length-`n` words with ordered product one. -/\nabbrev BraceletTargetWord (G : Type u) [Group G] (n : ℕ) :=\n  { l : List G // l.length = n ∧ l.prod = 1 }\n\nprivate def braceletRevInv (l : List G) : List G := (l.map Inv.inv).reverse\n\n@[simp] private theorem braceletLengthRevInv (l : List G) : (braceletRevInv l).length = l.length := by\n  simp [braceletRevInv]\n\n@[simp] private theorem braceletProdRevInv (l : List G) : (braceletRevInv l).prod = l.prod⁻¹ :=\n  (List.prod_inv_reverse l).symm\n\n@[simp] private theorem braceletRevInvRevInv (l : List G) : braceletRevInv (braceletRevInv l) = l := by\n  simp [braceletRevInv, List.map_reverse]\n\nprivate theorem braceletRevInvRotate (l : List G) (k : ℕ) :\n    braceletRevInv (l.rotate k) = (braceletRevInv l).rotate (l.length - k % l.length) := by\n  simp [braceletRevInv, List.map_rotate, List.reverse_rotate]\n\nprivate theorem braceletProdRotateEqOne (l : List G) (h : l.prod = 1) (k : ℕ) :\n    (l.rotate k).prod = 1 := by\n  rw [List.rotate_eq_drop_append_take_mod, List.prod_append]\n  have aux : (l.take (k % l.length)).prod * (l.drop (k % l.length)).prod = 1 := by\n    rw [← List.prod_append, List.take_append_drop, h]\n  rw [eq_inv_of_mul_eq_one_left aux, mul_inv_cancel]\n\nprivate def braceletRotate {n : ℕ} (k : ℕ) (w : BraceletTargetWord G n) : BraceletTargetWord G n :=\n  ⟨w.val.rotate k, by simp [w.property.1], braceletProdRotateEqOne w.val w.property.2 k⟩\n\nprivate def braceletReflect {n : ℕ} (w : BraceletTargetWord G n) : BraceletTargetWord G n :=\n  ⟨braceletRevInv w.val, by simp [w.property.1], by simp [w.property.2]⟩\n\n@[simp] private theorem braceletRotateZero {n : ℕ} (w : BraceletTargetWord G n) : braceletRotate 0 w = w := by\n  apply Subtype.ext\n  exact List.rotate_zero _\n\n@[simp] private theorem braceletReflectReflect {n : ℕ} (w : BraceletTargetWord G n) :\n    braceletReflect (braceletReflect w) = w := Subtype.ext (braceletRevInvRevInv _)\n\nprivate theorem braceletRotateRotate {n : ℕ} (a b : ℕ) (w : BraceletTargetWord G n) :\n    braceletRotate a (braceletRotate b w) = braceletRotate (b + a) w := Subtype.ext (List.rotate_rotate ..)\n\nprivate theorem braceletRotateMod {n : ℕ} (a : ℕ) (w : BraceletTargetWord G n) :\n    braceletRotate (a % n) w = braceletRotate a w := by\n  apply Subtype.ext\n  simpa only [braceletRotate, w.property.1] using List.rotate_mod w.val a\n\nprivate theorem braceletReflectRotate {n : ℕ} [NeZero n] (a : ZMod n) (w : BraceletTargetWord G n) :\n    braceletReflect (braceletRotate a.val w) = braceletRotate (-a).val (braceletReflect w) := by\n  apply Subtype.ext\n  change braceletRevInv (w.val.rotate a.val) = (braceletRevInv w.val).rotate (-a).val\n  rw [braceletRevInvRotate, w.property.1, Nat.mod_eq_of_lt (ZMod.val_lt a)]\n  by_cases ha : a = 0\n  · subst a\n    have hlen : (braceletRevInv w.val).length = n := (braceletLengthRevInv _).trans w.property.1\n    simpa only [neg_zero, ZMod.val_zero, Nat.sub_zero, List.rotate_zero, hlen] using\n      List.rotate_length (braceletRevInv w.val)\n  · let : NeZero a := ⟨ha⟩\n    rw [ZMod.val_neg_of_ne_zero]\n\nprivate theorem braceletRotateZmodAdd {n : ℕ} [NeZero n] (a b : ZMod n) (w : BraceletTargetWord G n) :\n    braceletRotate a.val (braceletRotate b.val w) = braceletRotate (a + b).val w := by\n  rw [braceletRotateRotate, ZMod.val_add, braceletRotateMod, Nat.add_comm]\n\n/-- Rotations and reverse-and-invert reflections on identity-product words. -/\ninstance {n : ℕ} [NeZero n] : MulAction (DihedralGroup n) (BraceletTargetWord G n) where\n  smul g w := match g with\n    | .r k => braceletRotate k.val w\n    | .sr k => braceletRotate (-k).val (braceletReflect w)\n  one_smul w := by\n    change braceletRotate (0 : ZMod n).val w = w\n    simp\n  mul_smul g h w := by\n    cases g <;> cases h <;> simp only [DihedralGroup.r_mul_r, DihedralGroup.r_mul_sr,\n      DihedralGroup.sr_mul_r, DihedralGroup.sr_mul_sr]\n    · exact (braceletRotateZmodAdd ..).symm\n    · change braceletRotate (-( _ - _ : ZMod n)).val (braceletReflect w) =\n        braceletRotate _ (braceletRotate _ (braceletReflect w))\n      rw [braceletRotateZmodAdd]\n      congr 2\n      abel\n    · change braceletRotate (-( _ + _ : ZMod n)).val (braceletReflect w) =\n        braceletRotate _ (braceletReflect (braceletRotate _ w))\n      rw [braceletReflectRotate, braceletRotateZmodAdd]\n      congr 2\n      abel\n    · change braceletRotate (_ - _ : ZMod n).val w =\n        braceletRotate _ (braceletReflect (braceletRotate _ (braceletReflect w)))\n      rw [braceletReflectRotate, braceletReflectReflect, braceletRotateZmodAdd]\n      congr 2\n      abel\n\nabbrev BraceletTargetTorsion (G : Type u) [Group G] (e : ℕ) := { g : G // g ^ e = 1 }\n\n/-- The reflection contribution to Burnside's numerator, evaluated by parity. -/\nnoncomputable def braceletReflectionContribution (G : Type u) [Group G] (n : ℕ) : ℕ :=\n  if n % 2 = 0 then\n    (n / 2) * (Nat.card G ^ (n / 2) + Nat.card (BraceletTargetTorsion G 2) * Nat.card G ^ (n / 2 - 1))\n  else\n    n * Nat.card G ^ ((n - 1) / 2)\n\n/-- The exact orbit count asked for by Grinberg and Mao in Section 11. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type u) [Group G] [Finite G] (n : ℕ) [NeZero n],\n    (2 * n) * Nat.card\n      (Quotient (MulAction.orbitRel (DihedralGroup n) (BraceletTargetWord G n))) =\n      (∑ d ∈ n.divisors, d.totient *\n        (Nat.card (BraceletTargetTorsion G d) * Nat.card G ^ (n / d - 1))) +\n        braceletReflectionContribution G n\n",
+    "state": "preparing",
+    "target_digest": "aaff31a3551f560d1d26350228dbe352f3514ba5f6d89b8084df58500917e06e"
+  },
+  "target_id": "proposition"
+}
